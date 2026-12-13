@@ -1,7 +1,7 @@
 # Multi-toolchain image. Debian-slim instead of Alpine because Alpine's
 # package matrix changes between releases and broke Render's build on
 # `openjdk17`. Debian's apt repos are stable and well-known.
-FROM node:20-bookworm-slim
+FROM node:22-bookworm-slim
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
