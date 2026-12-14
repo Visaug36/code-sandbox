@@ -5,10 +5,11 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "build:image": "docker build -t sandbox-runner:latest ."
+    "build:image": "docker build -t sandbox-runner:latest .",
+    "test": "node --test"
   },
   "dependencies": {
-    "express": "^4.19.2"
+    "express": "^4.22.3"
   },
   "devDependencies": {
     "typescript": "^5.4.5"

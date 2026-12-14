@@ -18,7 +18,10 @@ const JAVAC_RE = /^(?:[^:\n]+):(\d+):\s+(error|warning):\s+(.+?)$/
 
 // ── Ruby ─────────────────────────────────────────────────────────────────
 // Format: <path>:<line>: <message> (when -c flag is used)
-const RUBY_RE = /^(?:[^:\n]+):(\d+):\s+(.+?)$/
+// Ruby 3.3+ prefixes the line with "ruby: " and appends " (SyntaxError)",
+// e.g. "ruby: /tmp/x/main.rb:2: syntax error, unexpected end-of-input (SyntaxError)".
+// Older Rubies (Debian bookworm ships 3.1) print the bare form. Accept both.
+const RUBY_RE = /^(?:ruby:\s+)?(?:[^:\n]+):(\d+):\s+(.+?)(?:\s+\(SyntaxError\))?$/
 
 export function parseGcc(output) {
   const errors = []
